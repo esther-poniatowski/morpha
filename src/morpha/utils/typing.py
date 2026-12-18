@@ -2,16 +2,15 @@
 Type variable re-exports for Morpha.
 
 Type variables are defined in their canonical modules (where they are used
-as generic parameters). This module re-exports them for convenience.
+as generic parameters). This module re-exports the following ones for convenience.
 
 Canonical locations
 -------------------
 BaseT : morpha.coordinates.attributes
 Products : morpha.creational.factory
 Product : morpha.creational.builder
-K, V, Q, R, C : morpha.structures.containers
+K, V : morpha.structures.containers
 AnyCoreData : morpha.structures.base
-AnyAttribute : morpha.coordinates.base
 """
 
 from morpha.coordinates.attributes import BaseT
