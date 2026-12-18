@@ -16,7 +16,7 @@ Base I/O classes.
 
 ### *class* morpha.io.base.FileExt(ext)
 
-Bases: [`str`](https://docs.python.org/3/library/stdtypes.html#str)
+Bases: [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
 Validated file extension.
 
@@ -26,7 +26,7 @@ properly formatted with a leading period.
 * **Class Attributes:**
   **OPTIONS** (*frozenset[str]*) – Valid extension values.
 * **Parameters:**
-  **ext** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – File extension (with or without leading period).
+  **ext** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – File extension (with or without leading period).
 * **Return type:**
   [*Self*](https://docs.python.org/3/library/typing.html#typing.Self)
 
@@ -53,11 +53,11 @@ properly formatted with a leading period.
 Check if extension is valid.
 
 * **Parameters:**
-  **ext** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – File extension to check.
+  **ext** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – File extension to check.
 * **Returns:**
   True if the extension is in OPTIONS.
 * **Return type:**
-  [bool](https://docs.python.org/3/library/functions.html#bool)
+  [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
 <a id="morpha.io.base.FileExt.add_period"></a>
 
@@ -66,11 +66,11 @@ Check if extension is valid.
 Add leading period if missing.
 
 * **Parameters:**
-  **ext** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – File extension, with or without leading period.
+  **ext** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – File extension, with or without leading period.
 * **Returns:**
   Extension with a leading period.
 * **Return type:**
-  [str](https://docs.python.org/3/library/stdtypes.html#str)
+  [str](https://docs.python.org/3/builtins/stdtypes.html#str)
 
 <a id="morpha.io.base.IOHandler"></a>
 
@@ -85,7 +85,7 @@ Provides common functionality for Saver and Loader classes:
 - Multi-extension format support via frozenset-valued EXT
 
 * **Parameters:**
-  **path** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *or* *Path*) – Path to the file.
+  **path** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *or* *Path*) – Path to the file.
 * **Class Attributes:**
   **EXT** (*frozenset[str]*) – Acceptable file extensions for this handler (including aliases).
   The first element (by sort order) is used as the canonical default.
@@ -125,7 +125,7 @@ PosixPath('data/file.pkl')
 
 <a id="morpha.io.base.IOHandler.EXT"></a>
 
-#### EXT *: [frozenset](https://docs.python.org/3/library/stdtypes.html#frozenset)[[str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### EXT *: [frozenset](https://docs.python.org/3/builtins/stdtypes.html#frozenset)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 <a id="morpha.io.base.IOHandler.enforce_ext"></a>
 
@@ -134,8 +134,8 @@ PosixPath('data/file.pkl')
 Enforce a specific extension on a path.
 
 * **Parameters:**
-  * **path** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *or* *Path*) – File path.
-  * **ext** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *or* [*FileExt*](#morpha.io.base.FileExt)) – Required extension.
+  * **path** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *or* *Path*) – File path.
+  * **ext** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *or* [*FileExt*](#morpha.io.base.FileExt)) – Required extension.
 * **Returns:**
   Path with the specified extension.
 * **Return type:**
@@ -161,9 +161,9 @@ Separates path specification from data, enabling dependency injection
 where the saver is configured before data is available.
 
 * **Parameters:**
-  **path** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *or* *Path*) – Path to save to.
+  **path** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *or* *Path*) – Path to save to.
 * **Raises:**
-  [**FileNotFoundError**](https://docs.python.org/3/library/exceptions.html#FileNotFoundError) – If parent directory doesn’t exist.
+  [**FileNotFoundError**](https://docs.python.org/3/builtins/exceptions.html#FileNotFoundError) – If parent directory doesn’t exist.
 * **Class Attributes:**
   **EXT** (*frozenset[str]*) – Acceptable file extensions for this format (including aliases).
 
@@ -202,7 +202,7 @@ Save data to file.
 * **Parameters:**
   **data** (*Any*) – Data to save.
 * **Raises:**
-  [**Exception**](https://docs.python.org/3/library/exceptions.html#Exception) – Re-raises any exception from \_save with context.
+  [**Exception**](https://docs.python.org/3/builtins/exceptions.html#Exception) – Re-raises any exception from \_save with context.
 * **Return type:**
   None
 
@@ -222,11 +222,11 @@ Uses Python’s pickle module for serialization.
 > : Underlying serialization function.
 
 * **Parameters:**
-  **path** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *|* [*Path*](https://docs.python.org/3/library/pathlib.html#pathlib.Path))
+  **path** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *|* [*Path*](https://docs.python.org/3/library/pathlib.html#pathlib.Path))
 
 <a id="morpha.io.savers.SaverPKL.EXT"></a>
 
-#### EXT *: [frozenset](https://docs.python.org/3/library/stdtypes.html#frozenset)[[str](https://docs.python.org/3/library/stdtypes.html#str)]* *= frozenset({'.pkl'})*
+#### EXT *: [frozenset](https://docs.python.org/3/builtins/stdtypes.html#frozenset)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= frozenset({'.pkl'})*
 
 <a id="morpha.io.savers.SaverNPY"></a>
 
@@ -244,11 +244,11 @@ Uses NumPy’s binary format for efficient storage of arrays.
 > : Underlying save function.
 
 * **Parameters:**
-  **path** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *|* [*Path*](https://docs.python.org/3/library/pathlib.html#pathlib.Path))
+  **path** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *|* [*Path*](https://docs.python.org/3/library/pathlib.html#pathlib.Path))
 
 <a id="morpha.io.savers.SaverNPY.EXT"></a>
 
-#### EXT *: [frozenset](https://docs.python.org/3/library/stdtypes.html#frozenset)[[str](https://docs.python.org/3/library/stdtypes.html#str)]* *= frozenset({'.npy'})*
+#### EXT *: [frozenset](https://docs.python.org/3/builtins/stdtypes.html#frozenset)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= frozenset({'.npy'})*
 
 <a id="morpha.io.savers.SaverNPZ"></a>
 
@@ -266,11 +266,11 @@ Accepts either a single array or a dictionary of arrays.
 > : Underlying save function.
 
 * **Parameters:**
-  **path** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *|* [*Path*](https://docs.python.org/3/library/pathlib.html#pathlib.Path))
+  **path** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *|* [*Path*](https://docs.python.org/3/library/pathlib.html#pathlib.Path))
 
 <a id="morpha.io.savers.SaverNPZ.EXT"></a>
 
-#### EXT *: [frozenset](https://docs.python.org/3/library/stdtypes.html#frozenset)[[str](https://docs.python.org/3/library/stdtypes.html#str)]* *= frozenset({'.npz'})*
+#### EXT *: [frozenset](https://docs.python.org/3/builtins/stdtypes.html#frozenset)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= frozenset({'.npz'})*
 
 <a id="morpha.io.savers.SaverJSON"></a>
 
@@ -288,11 +288,11 @@ Suitable for configuration and simple nested structures.
 > : Underlying serialization function.
 
 * **Parameters:**
-  **path** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *|* [*Path*](https://docs.python.org/3/library/pathlib.html#pathlib.Path))
+  **path** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *|* [*Path*](https://docs.python.org/3/library/pathlib.html#pathlib.Path))
 
 <a id="morpha.io.savers.SaverJSON.EXT"></a>
 
-#### EXT *: [frozenset](https://docs.python.org/3/library/stdtypes.html#frozenset)[[str](https://docs.python.org/3/library/stdtypes.html#str)]* *= frozenset({'.json'})*
+#### EXT *: [frozenset](https://docs.python.org/3/builtins/stdtypes.html#frozenset)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= frozenset({'.json'})*
 
 <a id="morpha.io.savers.SaverYAML"></a>
 
@@ -310,11 +310,11 @@ Human-readable format for configuration and metadata.
 > : Underlying serialization function.
 
 * **Parameters:**
-  **path** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *|* [*Path*](https://docs.python.org/3/library/pathlib.html#pathlib.Path))
+  **path** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *|* [*Path*](https://docs.python.org/3/library/pathlib.html#pathlib.Path))
 
 <a id="morpha.io.savers.SaverYAML.EXT"></a>
 
-#### EXT *: [frozenset](https://docs.python.org/3/library/stdtypes.html#frozenset)[[str](https://docs.python.org/3/library/stdtypes.html#str)]* *= frozenset({'.yaml', '.yml'})*
+#### EXT *: [frozenset](https://docs.python.org/3/builtins/stdtypes.html#frozenset)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= frozenset({'.yaml', '.yml'})*
 
 <a id="morpha.io.savers.SaverHDF5"></a>
 
@@ -325,11 +325,11 @@ Bases: [`Saver`](#morpha.io.savers.Saver)
 Save data to HDF5 files.
 
 * **Parameters:**
-  **path** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *|* [*Path*](https://docs.python.org/3/library/pathlib.html#pathlib.Path))
+  **path** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *|* [*Path*](https://docs.python.org/3/library/pathlib.html#pathlib.Path))
 
 <a id="morpha.io.savers.SaverHDF5.EXT"></a>
 
-#### EXT *: [frozenset](https://docs.python.org/3/library/stdtypes.html#frozenset)[[str](https://docs.python.org/3/library/stdtypes.html#str)]* *= frozenset({'.h5', '.hdf5'})*
+#### EXT *: [frozenset](https://docs.python.org/3/builtins/stdtypes.html#frozenset)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= frozenset({'.h5', '.hdf5'})*
 
 <a id="module-morpha.io.loaders"></a>
 
@@ -348,9 +348,9 @@ Bases: [`IOHandler`](#morpha.io.base.IOHandler)
 Abstract base class for loading data from files.
 
 * **Parameters:**
-  **path** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *or* *Path*) – Path to load from.
+  **path** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *or* *Path*) – Path to load from.
 * **Raises:**
-  [**FileNotFoundError**](https://docs.python.org/3/library/exceptions.html#FileNotFoundError) – If file doesn’t exist.
+  [**FileNotFoundError**](https://docs.python.org/3/builtins/exceptions.html#FileNotFoundError) – If file doesn’t exist.
 * **Class Attributes:**
   **EXT** (*frozenset[str]*) – Acceptable file extensions for this format (including aliases).
 
@@ -391,7 +391,7 @@ Load data from file.
 * **Return type:**
   Any
 * **Raises:**
-  [**Exception**](https://docs.python.org/3/library/exceptions.html#Exception) – Re-raises any exception from \_load with context.
+  [**Exception**](https://docs.python.org/3/builtins/exceptions.html#Exception) – Re-raises any exception from \_load with context.
 
 <a id="morpha.io.loaders.LoaderPKL"></a>
 
@@ -407,11 +407,11 @@ Load Python objects from Pickle files.
 > : Underlying deserialization function.
 
 * **Parameters:**
-  **path** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *|* [*Path*](https://docs.python.org/3/library/pathlib.html#pathlib.Path))
+  **path** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *|* [*Path*](https://docs.python.org/3/library/pathlib.html#pathlib.Path))
 
 <a id="morpha.io.loaders.LoaderPKL.EXT"></a>
 
-#### EXT *: [frozenset](https://docs.python.org/3/library/stdtypes.html#frozenset)[[str](https://docs.python.org/3/library/stdtypes.html#str)]* *= frozenset({'.pkl'})*
+#### EXT *: [frozenset](https://docs.python.org/3/builtins/stdtypes.html#frozenset)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= frozenset({'.pkl'})*
 
 <a id="morpha.io.loaders.LoaderNPY"></a>
 
@@ -427,11 +427,11 @@ Load NumPy arrays from .npy files.
 > : Underlying load function.
 
 * **Parameters:**
-  **path** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *|* [*Path*](https://docs.python.org/3/library/pathlib.html#pathlib.Path))
+  **path** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *|* [*Path*](https://docs.python.org/3/library/pathlib.html#pathlib.Path))
 
 <a id="morpha.io.loaders.LoaderNPY.EXT"></a>
 
-#### EXT *: [frozenset](https://docs.python.org/3/library/stdtypes.html#frozenset)[[str](https://docs.python.org/3/library/stdtypes.html#str)]* *= frozenset({'.npy'})*
+#### EXT *: [frozenset](https://docs.python.org/3/builtins/stdtypes.html#frozenset)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= frozenset({'.npy'})*
 
 <a id="morpha.io.loaders.LoaderNPZ"></a>
 
@@ -449,11 +449,11 @@ Returns an NpzFile object that behaves like a dictionary.
 > : Underlying load function.
 
 * **Parameters:**
-  **path** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *|* [*Path*](https://docs.python.org/3/library/pathlib.html#pathlib.Path))
+  **path** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *|* [*Path*](https://docs.python.org/3/library/pathlib.html#pathlib.Path))
 
 <a id="morpha.io.loaders.LoaderNPZ.EXT"></a>
 
-#### EXT *: [frozenset](https://docs.python.org/3/library/stdtypes.html#frozenset)[[str](https://docs.python.org/3/library/stdtypes.html#str)]* *= frozenset({'.npz'})*
+#### EXT *: [frozenset](https://docs.python.org/3/builtins/stdtypes.html#frozenset)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= frozenset({'.npz'})*
 
 <a id="morpha.io.loaders.LoaderJSON"></a>
 
@@ -469,11 +469,11 @@ Load data from JSON files.
 > : Underlying deserialization function.
 
 * **Parameters:**
-  **path** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *|* [*Path*](https://docs.python.org/3/library/pathlib.html#pathlib.Path))
+  **path** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *|* [*Path*](https://docs.python.org/3/library/pathlib.html#pathlib.Path))
 
 <a id="morpha.io.loaders.LoaderJSON.EXT"></a>
 
-#### EXT *: [frozenset](https://docs.python.org/3/library/stdtypes.html#frozenset)[[str](https://docs.python.org/3/library/stdtypes.html#str)]* *= frozenset({'.json'})*
+#### EXT *: [frozenset](https://docs.python.org/3/builtins/stdtypes.html#frozenset)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= frozenset({'.json'})*
 
 <a id="morpha.io.loaders.LoaderYAML"></a>
 
@@ -489,11 +489,11 @@ Load data from YAML files.
 > : Underlying deserialization function.
 
 * **Parameters:**
-  **path** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *|* [*Path*](https://docs.python.org/3/library/pathlib.html#pathlib.Path))
+  **path** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *|* [*Path*](https://docs.python.org/3/library/pathlib.html#pathlib.Path))
 
 <a id="morpha.io.loaders.LoaderYAML.EXT"></a>
 
-#### EXT *: [frozenset](https://docs.python.org/3/library/stdtypes.html#frozenset)[[str](https://docs.python.org/3/library/stdtypes.html#str)]* *= frozenset({'.yaml', '.yml'})*
+#### EXT *: [frozenset](https://docs.python.org/3/builtins/stdtypes.html#frozenset)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= frozenset({'.yaml', '.yml'})*
 
 <a id="morpha.io.loaders.LoaderHDF5"></a>
 
@@ -504,8 +504,8 @@ Bases: [`Loader`](#morpha.io.loaders.Loader)
 Load data from HDF5 files.
 
 * **Parameters:**
-  **path** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *|* [*Path*](https://docs.python.org/3/library/pathlib.html#pathlib.Path))
+  **path** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *|* [*Path*](https://docs.python.org/3/library/pathlib.html#pathlib.Path))
 
 <a id="morpha.io.loaders.LoaderHDF5.EXT"></a>
 
-#### EXT *: [frozenset](https://docs.python.org/3/library/stdtypes.html#frozenset)[[str](https://docs.python.org/3/library/stdtypes.html#str)]* *= frozenset({'.h5', '.hdf5'})*
+#### EXT *: [frozenset](https://docs.python.org/3/builtins/stdtypes.html#frozenset)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= frozenset({'.h5', '.hdf5'})*

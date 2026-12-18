@@ -86,7 +86,7 @@ Validate coordinate values against the attribute type.
   * **values** (*ArrayLike*) – Values to validate.
   * **\*\*kwargs** (*Any*) – Additional validation arguments.
 * **Raises:**
-  [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – If any value is not valid for the ATTRIBUTE type.
+  [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – If any value is not valid for the ATTRIBUTE type.
 * **Return type:**
   None
 
@@ -116,7 +116,7 @@ Check if coordinate is associated with an attribute type.
 * **Returns:**
   True if ATTRIBUTE is the same type or a subclass.
 * **Return type:**
-  [bool](https://docs.python.org/3/library/functions.html#bool)
+  [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
 <a id="morpha.coordinates.base.Coordinate.are_valid"></a>
 
@@ -204,7 +204,7 @@ Valid values for this attribute type. Set on subclasses.
 
 <a id="morpha.coordinates.attributes.Attribute.LABELS"></a>
 
-#### LABELS *: [Mapping](https://docs.python.org/3/library/typing.html#typing.Mapping)[[BaseT](#morpha.coordinates.attributes.BaseT), [str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### LABELS *: [Mapping](https://docs.python.org/3/library/typing.html#typing.Mapping)[[BaseT](#morpha.coordinates.attributes.BaseT), [str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 Human-readable labels for valid values, keyed by the option value.
 Set on subclasses.
@@ -220,7 +220,7 @@ Check if a value is valid for this attribute type.
 * **Returns:**
   True if value is in OPTIONS.
 * **Return type:**
-  [bool](https://docs.python.org/3/library/functions.html#bool)
+  [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
 #### NOTE
 Override in subclasses if validation is more complex than
@@ -228,14 +228,14 @@ checking membership in OPTIONS.
 
 <a id="morpha.coordinates.attributes.Attribute.full_label"></a>
 
-#### *property* full_label *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### *property* full_label *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 Return human-readable label for this value.
 
 * **Returns:**
   Label from LABELS, or empty string if not found.
 * **Return type:**
-  [str](https://docs.python.org/3/library/stdtypes.html#str)
+  [str](https://docs.python.org/3/builtins/stdtypes.html#str)
 
 <a id="morpha.coordinates.attributes.Attribute.get_options"></a>
 
@@ -257,7 +257,7 @@ Get all labels.
 * **Returns:**
   Mapping from values to human-readable labels.
 * **Return type:**
-  Mapping[[BaseT](#morpha.coordinates.attributes.BaseT), [str](https://docs.python.org/3/library/stdtypes.html#str)]
+  Mapping[[BaseT](#morpha.coordinates.attributes.BaseT), [str](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 <a id="morpha.coordinates.attributes.Attribute.from_container"></a>
 
@@ -273,4 +273,4 @@ Create multiple attribute instances from an iterable.
 * **Return type:**
   Union[List[[Attribute](#morpha.coordinates.attributes.Attribute)[[BaseT](#morpha.coordinates.attributes.BaseT)]], Tuple[[Attribute](#morpha.coordinates.attributes.Attribute)[[BaseT](#morpha.coordinates.attributes.BaseT)], …], Set[[Attribute](#morpha.coordinates.attributes.Attribute)[[BaseT](#morpha.coordinates.attributes.BaseT)]]]
 * **Raises:**
-  [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – If any value is invalid.
+  [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – If any value is invalid.

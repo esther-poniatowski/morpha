@@ -180,7 +180,7 @@ Use the builder:
 
 <a id="morpha.creational.builder.Builder.TMP_DATA"></a>
 
-#### TMP_DATA *: [Tuple](https://docs.python.org/3/library/typing.html#typing.Tuple)[[str](https://docs.python.org/3/library/stdtypes.html#str), ...]*
+#### TMP_DATA *: [Tuple](https://docs.python.org/3/library/typing.html#typing.Tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]*
 
 <a id="morpha.creational.builder.Builder.__init__"></a>
 
@@ -211,7 +211,7 @@ Return the built product and reset the builder.
 * **Return type:**
   [Product](#morpha.creational.builder.Product)
 * **Raises:**
-  [**AssertionError**](https://docs.python.org/3/library/exceptions.html#AssertionError) – If product is None (build not complete).
+  [**AssertionError**](https://docs.python.org/3/builtins/exceptions.html#AssertionError) – If product is None (build not complete).
 
 <a id="morpha.creational.builder.Builder.build"></a>
 

@@ -80,7 +80,7 @@ Get dimension information:
 
 <a id="morpha.components.base.DataComponent.METADATA"></a>
 
-#### METADATA *: [Mapping](https://docs.python.org/3/library/typing.html#typing.Mapping)[[str](https://docs.python.org/3/library/stdtypes.html#str), [MetaDataField](#morpha.components.metadata.MetaDataField)]*
+#### METADATA *: [Mapping](https://docs.python.org/3/library/typing.html#typing.Mapping)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [MetaDataField](#morpha.components.metadata.MetaDataField)]*
 
 <a id="morpha.components.base.DataComponent.DTYPE"></a>
 
@@ -88,7 +88,7 @@ Get dimension information:
 
 <a id="morpha.components.base.DataComponent.SENTINEL"></a>
 
-#### SENTINEL *: [int](https://docs.python.org/3/library/functions.html#int) | [float](https://docs.python.org/3/library/functions.html#float) | [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### SENTINEL *: [int](https://docs.python.org/3/builtins/functions.html#int) | [float](https://docs.python.org/3/builtins/functions.html#float) | [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 <a id="morpha.components.base.DataComponent.validate"></a>
 
@@ -151,7 +151,7 @@ Cast a numpy array to this DataComponent type.
 Create an empty instance filled with the sentinel value.
 
 * **Parameters:**
-  * **shape** ([*int*](https://docs.python.org/3/library/functions.html#int) *or* *Tuple* *[*[*int*](https://docs.python.org/3/library/functions.html#int) *,*  *...* *]*) – Shape of the array. Integer creates 1D array.
+  * **shape** ([*int*](https://docs.python.org/3/builtins/functions.html#int) *or* *Tuple* *[*[*int*](https://docs.python.org/3/builtins/functions.html#int) *,*  *...* *]*) – Shape of the array. Integer creates 1D array.
   * **dims** ([*Dimensions*](#morpha.components.dimensions.Dimensions) *,* *optional*) – Dimension names.
   * **\*\*metadata** (*Any*) – Additional metadata attributes.
 * **Returns:**
@@ -166,11 +166,11 @@ Create an empty instance filled with the sentinel value.
 Get dimension name by axis index.
 
 * **Parameters:**
-  **axis** ([*int*](https://docs.python.org/3/library/functions.html#int)) – Axis index.
+  **axis** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – Axis index.
 * **Returns:**
   Dimension name.
 * **Return type:**
-  [str](https://docs.python.org/3/library/stdtypes.html#str)
+  [str](https://docs.python.org/3/builtins/stdtypes.html#str)
 
 <a id="morpha.components.base.DataComponent.get_axis"></a>
 
@@ -179,11 +179,11 @@ Get dimension name by axis index.
 Get axis index by dimension name.
 
 * **Parameters:**
-  **dim** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Dimension name.
+  **dim** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Dimension name.
 * **Returns:**
   Axis index.
 * **Return type:**
-  [int](https://docs.python.org/3/library/functions.html#int)
+  [int](https://docs.python.org/3/builtins/functions.html#int)
 
 <a id="morpha.components.base.DataComponent.get_size"></a>
 
@@ -192,11 +192,11 @@ Get axis index by dimension name.
 Get the length of a dimension.
 
 * **Parameters:**
-  **dim** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Dimension name.
+  **dim** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Dimension name.
 * **Returns:**
   Size along that dimension.
 * **Return type:**
-  [int](https://docs.python.org/3/library/functions.html#int)
+  [int](https://docs.python.org/3/builtins/functions.html#int)
 
 <a id="morpha.components.base.DataComponent.get_missing"></a>
 
@@ -211,7 +211,7 @@ Get boolean mask for missing values (equal to SENTINEL).
 
 <a id="morpha.components.base.DataComponent.transpose"></a>
 
-#### transpose(axes: [SupportsIndex](https://docs.python.org/3/library/typing.html#typing.SupportsIndex) | [Sequence](https://docs.python.org/3/library/typing.html#typing.Sequence)[[SupportsIndex](https://docs.python.org/3/library/typing.html#typing.SupportsIndex)] | [None](https://docs.python.org/3/library/constants.html#None), /) → [Self](https://docs.python.org/3/library/typing.html#typing.Self)
+#### transpose(axes: [SupportsIndex](https://docs.python.org/3/library/typing.html#typing.SupportsIndex) | [Sequence](https://docs.python.org/3/library/typing.html#typing.Sequence)[[SupportsIndex](https://docs.python.org/3/library/typing.html#typing.SupportsIndex)] | [None](https://docs.python.org/3/builtins/constants.html#None), /) → [Self](https://docs.python.org/3/library/typing.html#typing.Self)
 
 #### transpose(\*axes: [SupportsIndex](https://docs.python.org/3/library/typing.html#typing.SupportsIndex)) → [Self](https://docs.python.org/3/library/typing.html#typing.Self)
 
@@ -256,8 +256,8 @@ Swap two axes and update dimension names.
 Move an axis to a new position and update dimension names.
 
 * **Parameters:**
-  * **source** ([*int*](https://docs.python.org/3/library/functions.html#int)) – Original axis position.
-  * **destination** ([*int*](https://docs.python.org/3/library/functions.html#int)) – Target axis position.
+  * **source** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – Original axis position.
+  * **destination** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – Target axis position.
 * **Returns:**
   Array with moved axis and updated dims.
 * **Return type:**
@@ -272,10 +272,10 @@ Roll the specified axis to a given position.
 Not implemented — requires manual dimension update.
 
 * **Parameters:**
-  * **axis** ([*int*](https://docs.python.org/3/library/functions.html#int)) – Axis to roll.
-  * **start** ([*int*](https://docs.python.org/3/library/functions.html#int) *,* *optional*) – Target position, by default 0.
+  * **axis** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – Axis to roll.
+  * **start** ([*int*](https://docs.python.org/3/builtins/functions.html#int) *,* *optional*) – Target position, by default 0.
 * **Raises:**
-  [**NotImplementedError**](https://docs.python.org/3/library/exceptions.html#NotImplementedError) – Always raised; update dimension names manually.
+  [**NotImplementedError**](https://docs.python.org/3/builtins/exceptions.html#NotImplementedError) – Always raised; update dimension names manually.
 * **Return type:**
   [*Self*](https://docs.python.org/3/library/typing.html#typing.Self)
 
@@ -288,9 +288,9 @@ Reverse elements along the given axis.
 Not implemented — requires manual dimension update.
 
 * **Parameters:**
-  **axis** ([*int*](https://docs.python.org/3/library/functions.html#int)) – Axis to reverse.
+  **axis** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – Axis to reverse.
 * **Raises:**
-  [**NotImplementedError**](https://docs.python.org/3/library/exceptions.html#NotImplementedError) – Always raised; update dimension names manually.
+  [**NotImplementedError**](https://docs.python.org/3/builtins/exceptions.html#NotImplementedError) – Always raised; update dimension names manually.
 * **Return type:**
   [*Self*](https://docs.python.org/3/library/typing.html#typing.Self)
 
@@ -306,7 +306,7 @@ Dimension management for data components.
 
 ### *class* morpha.components.dimensions.Dimensions(\*args)
 
-Bases: [`UserList`](https://docs.python.org/3/library/collections.html#collections.UserList)[[`str`](https://docs.python.org/3/library/stdtypes.html#str)]
+Bases: [`UserList`](https://docs.python.org/3/library/collections.html#collections.UserList)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 Dimension names to label the axes of a data component or data structure.
 
@@ -314,7 +314,7 @@ Provides utility methods to examine and manipulate dimensions, which can be
 used by wrapper objects via delegation.
 
 * **Parameters:**
-  **\*args** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Names of the dimensions.
+  **\*args** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Names of the dimensions.
 * **Class Attributes:**
   **DEFAULT** (*str*) – Default dimension name for unlabeled axes.
 
@@ -325,7 +325,7 @@ used by wrapper objects via delegation.
 Underlying list of dimension names (inherited from UserList).
 
 * **Type:**
-  [list](https://docs.python.org/3/library/stdtypes.html#list)[[str](https://docs.python.org/3/library/stdtypes.html#str)]
+  [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 ### Examples
 
@@ -361,7 +361,7 @@ True
 
 <a id="morpha.components.dimensions.Dimensions.DEFAULT"></a>
 
-#### DEFAULT *: [str](https://docs.python.org/3/library/stdtypes.html#str)* *= ''*
+#### DEFAULT *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)* *= ''*
 
 <a id="morpha.components.dimensions.Dimensions.default"></a>
 
@@ -370,7 +370,7 @@ True
 Create default dimensions with empty names.
 
 * **Parameters:**
-  **ndim** ([*int*](https://docs.python.org/3/library/functions.html#int)) – Number of dimensions.
+  **ndim** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – Number of dimensions.
 * **Returns:**
   Dimensions with empty string names.
 * **Return type:**
@@ -378,14 +378,14 @@ Create default dimensions with empty names.
 
 <a id="morpha.components.dimensions.Dimensions.ndim"></a>
 
-#### *property* ndim *: [int](https://docs.python.org/3/library/functions.html#int)*
+#### *property* ndim *: [int](https://docs.python.org/3/builtins/functions.html#int)*
 
 Return the number of dimensions.
 
 * **Returns:**
   Number of dimensions.
 * **Return type:**
-  [int](https://docs.python.org/3/library/functions.html#int)
+  [int](https://docs.python.org/3/builtins/functions.html#int)
 
 <a id="morpha.components.dimensions.Dimensions.get_dim"></a>
 
@@ -394,13 +394,13 @@ Return the number of dimensions.
 Get dimension name by axis index.
 
 * **Parameters:**
-  **axis** ([*int*](https://docs.python.org/3/library/functions.html#int)) – Index of the axis.
+  **axis** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – Index of the axis.
 * **Returns:**
   Name of the dimension.
 * **Return type:**
-  [str](https://docs.python.org/3/library/stdtypes.html#str)
+  [str](https://docs.python.org/3/builtins/stdtypes.html#str)
 * **Raises:**
-  [**IndexError**](https://docs.python.org/3/library/exceptions.html#IndexError) – If axis is out of bounds.
+  [**IndexError**](https://docs.python.org/3/builtins/exceptions.html#IndexError) – If axis is out of bounds.
 
 <a id="morpha.components.dimensions.Dimensions.get_axis"></a>
 
@@ -409,13 +409,13 @@ Get dimension name by axis index.
 Get axis index by dimension name.
 
 * **Parameters:**
-  **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Name of the dimension.
+  **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the dimension.
 * **Returns:**
   Axis number associated with the dimension.
 * **Return type:**
-  [int](https://docs.python.org/3/library/functions.html#int)
+  [int](https://docs.python.org/3/builtins/functions.html#int)
 * **Raises:**
-  [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – If the dimension name is not found.
+  [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – If the dimension name is not found.
 
 <a id="morpha.components.dimensions.Dimensions.is_subset"></a>
 
@@ -428,7 +428,7 @@ Check if dimensions are a subset of another.
 * **Returns:**
   True if all names are present in *other*.
 * **Return type:**
-  [bool](https://docs.python.org/3/library/functions.html#bool)
+  [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
 <a id="morpha.components.dimensions.Dimensions.is_ordered_as"></a>
 
@@ -443,7 +443,7 @@ Only considers dimensions present in both objects.
 * **Returns:**
   True if common dimensions appear in the same relative order.
 * **Return type:**
-  [bool](https://docs.python.org/3/library/functions.html#bool)
+  [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
 <a id="morpha.components.dimensions.Dimensions.intersection"></a>
 
@@ -465,11 +465,11 @@ Get common dimensions between multiple Dimensions objects.
 Add a dimension at a specific position.
 
 * **Parameters:**
-  * **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* *optional*) – Name of the dimension.
-  * **axis** ([*int*](https://docs.python.org/3/library/functions.html#int) *,* *optional*) – Index position, -1 for last position.
+  * **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *optional*) – Name of the dimension.
+  * **axis** ([*int*](https://docs.python.org/3/builtins/functions.html#int) *,* *optional*) – Index position, -1 for last position.
 * **Raises:**
-  * [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – If dimension name already exists (except for empty default names).
-  * [**IndexError**](https://docs.python.org/3/library/exceptions.html#IndexError) – If axis is out of bounds.
+  * [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – If dimension name already exists (except for empty default names).
+  * [**IndexError**](https://docs.python.org/3/builtins/exceptions.html#IndexError) – If axis is out of bounds.
 * **Return type:**
   None
 
@@ -480,7 +480,7 @@ Add a dimension at a specific position.
 Reorder dimensions.
 
 * **Parameters:**
-  **axes** (*Tuple* *[*[*int*](https://docs.python.org/3/library/functions.html#int) *,*  *...* *] or* [*list*](https://docs.python.org/3/library/stdtypes.html#list) *[*[*int*](https://docs.python.org/3/library/functions.html#int) *]* *,* *optional*) – New axis order. If None, reverses order.
+  **axes** (*Tuple* *[*[*int*](https://docs.python.org/3/builtins/functions.html#int) *,*  *...* *] or* [*list*](https://docs.python.org/3/builtins/stdtypes.html#list) *[*[*int*](https://docs.python.org/3/builtins/functions.html#int) *]* *,* *optional*) – New axis order. If None, reverses order.
 * **Returns:**
   Reordered dimensions.
 * **Return type:**
@@ -493,8 +493,8 @@ Reorder dimensions.
 Swap two dimensions.
 
 * **Parameters:**
-  * **axis1** ([*int*](https://docs.python.org/3/library/functions.html#int)) – Indices of dimensions to swap.
-  * **axis2** ([*int*](https://docs.python.org/3/library/functions.html#int)) – Indices of dimensions to swap.
+  * **axis1** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – Indices of dimensions to swap.
+  * **axis2** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – Indices of dimensions to swap.
 * **Returns:**
   New instance with swapped dimensions.
 * **Return type:**
@@ -507,8 +507,8 @@ Swap two dimensions.
 Move dimensions to new positions.
 
 * **Parameters:**
-  * **source** ([*int*](https://docs.python.org/3/library/functions.html#int) *|* [*list*](https://docs.python.org/3/library/stdtypes.html#list) *[*[*int*](https://docs.python.org/3/library/functions.html#int) *]*) – Indices of axes to move.
-  * **destination** ([*int*](https://docs.python.org/3/library/functions.html#int) *|* [*list*](https://docs.python.org/3/library/stdtypes.html#list) *[*[*int*](https://docs.python.org/3/library/functions.html#int) *]*) – New positions for the axes.
+  * **source** ([*int*](https://docs.python.org/3/builtins/functions.html#int) *|* [*list*](https://docs.python.org/3/builtins/stdtypes.html#list) *[*[*int*](https://docs.python.org/3/builtins/functions.html#int) *]*) – Indices of axes to move.
+  * **destination** ([*int*](https://docs.python.org/3/builtins/functions.html#int) *|* [*list*](https://docs.python.org/3/builtins/stdtypes.html#list) *[*[*int*](https://docs.python.org/3/builtins/functions.html#int) *]*) – New positions for the axes.
 * **Returns:**
   New instance with moved dimensions.
 * **Return type:**
@@ -518,14 +518,14 @@ Move dimensions to new positions.
 
 ### *class* morpha.components.dimensions.DimensionsSpec(\*\*kwargs)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Specification for dimension names in a data structure.
 
 Defines which dimensions are required vs optional, and their expected order.
 
 * **Parameters:**
-  **\*\*kwargs** ([*bool*](https://docs.python.org/3/library/functions.html#bool)) – Dimension names as keys, with True for required and False for optional.
+  **\*\*kwargs** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – Dimension names as keys, with True for required and False for optional.
 
 ### Examples
 
@@ -539,7 +539,7 @@ Dimensions['units', 'time']
 
 <a id="morpha.components.dimensions.DimensionsSpec.spec"></a>
 
-#### *property* spec
+#### *property* spec *: [MappingProxyType](https://docs.python.org/3/library/types.html#types.MappingProxyType)*
 
 Return read-only ordered mapping of dimension names to required status.
 
@@ -579,7 +579,7 @@ Validate dimensions against the specification.
 * **Parameters:**
   **dims** ([*Dimensions*](#morpha.components.dimensions.Dimensions)) – Dimensions to validate.
 * **Raises:**
-  [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – If required dimensions are missing, extra dimensions are present,
+  [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – If required dimensions are missing, extra dimensions are present,
       or dimensions are in incorrect order.
 * **Return type:**
   None
@@ -596,7 +596,7 @@ Metadata field specification for data components.
 
 ### *class* morpha.components.metadata.MetaDataField(field_type, default_value)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Metadata field specification for a data component.
 
@@ -643,7 +643,7 @@ Component specification for data structures.
 
 ### *class* morpha.components.specs.ComponentSpec(\*\*kwargs)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Specification of data components allowed in a data structure.
 
@@ -674,7 +674,7 @@ Validate a component:
 
 <a id="morpha.components.specs.ComponentSpec.spec"></a>
 
-#### *property* spec
+#### *property* spec *: [MappingProxyType](https://docs.python.org/3/library/types.html#types.MappingProxyType)*
 
 Return read-only mapping of attribute names to expected component types.
 
@@ -690,11 +690,11 @@ Return read-only mapping of attribute names to expected component types.
 Validate a component against the specification.
 
 * **Parameters:**
-  * **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Attribute name for the component.
+  * **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Attribute name for the component.
   * **component** ([*DataComponent*](#morpha.components.base.DataComponent)) – Component instance to validate.
 * **Raises:**
-  * [**AttributeError**](https://docs.python.org/3/library/exceptions.html#AttributeError) – If the name is not in the specification.
-  * [**TypeError**](https://docs.python.org/3/library/exceptions.html#TypeError) – If the component type does not match the expected type.
+  * [**AttributeError**](https://docs.python.org/3/builtins/exceptions.html#AttributeError) – If the name is not in the specification.
+  * [**TypeError**](https://docs.python.org/3/builtins/exceptions.html#TypeError) – If the component type does not match the expected type.
 * **Return type:**
   None
 

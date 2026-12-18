@@ -62,7 +62,7 @@ Active dimensions in this instance.
 Names of active coordinates.
 
 * **Type:**
-  Set[[str](https://docs.python.org/3/library/stdtypes.html#str)]
+  Set[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 ### Notes
 
@@ -98,11 +98,11 @@ Dimensions['time', 'units']
 
 <a id="morpha.structures.base.DataStructure.IDENTIFIERS"></a>
 
-#### IDENTIFIERS *: [Mapping](https://docs.python.org/3/library/typing.html#typing.Mapping)[[str](https://docs.python.org/3/library/stdtypes.html#str), [MetaDataField](components.md#morpha.components.metadata.MetaDataField)]*
+#### IDENTIFIERS *: [Mapping](https://docs.python.org/3/library/typing.html#typing.Mapping)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [MetaDataField](components.md#morpha.components.metadata.MetaDataField)]*
 
 <a id="morpha.structures.base.DataStructure.REQUIRED_IN_SUBCLASSES"></a>
 
-#### REQUIRED_IN_SUBCLASSES *: [Tuple](https://docs.python.org/3/library/typing.html#typing.Tuple)[[str](https://docs.python.org/3/library/stdtypes.html#str), ...]* *= ('DIMENSIONS_SPEC', 'COMPONENTS_SPEC', 'IDENTIFIERS')*
+#### REQUIRED_IN_SUBCLASSES *: [Tuple](https://docs.python.org/3/library/typing.html#typing.Tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]* *= ('DIMENSIONS_SPEC', 'COMPONENTS_SPEC', 'IDENTIFIERS')*
 
 <a id="morpha.structures.base.DataStructure.__init__"></a>
 
@@ -115,7 +115,7 @@ enabling lazy/incremental construction.
 
 * **Parameters:**
   * **data** ([*AnyCoreData*](#morpha.structures.base.AnyCoreData) *|* *None*)
-  * **coords** ([*Coordinate*](coordinates.md#morpha.coordinates.base.Coordinate) *|* *None*)
+  * **coords** ([*Coordinate*](coordinates.md#morpha.coordinates.base.Coordinate) *[**Any* *]*  *|* *None*)
 * **Return type:**
   None
 
@@ -128,7 +128,7 @@ Check if data has been set.
 * **Returns:**
   True if data has been assigned.
 * **Return type:**
-  [bool](https://docs.python.org/3/library/functions.html#bool)
+  [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
 <a id="morpha.structures.base.DataStructure.data"></a>
 
@@ -141,7 +141,7 @@ Core data component.
 * **Return type:**
   [AnyCoreData](#morpha.structures.base.AnyCoreData)
 * **Raises:**
-  [**RuntimeError**](https://docs.python.org/3/library/exceptions.html#RuntimeError) – If data has not been set yet.
+  [**RuntimeError**](https://docs.python.org/3/builtins/exceptions.html#RuntimeError) – If data has not been set yet.
 
 <a id="morpha.structures.base.DataStructure.get_data"></a>
 
@@ -154,7 +154,7 @@ Get the core data.
 * **Return type:**
   [AnyCoreData](#morpha.structures.base.AnyCoreData)
 * **Raises:**
-  [**RuntimeError**](https://docs.python.org/3/library/exceptions.html#RuntimeError) – If data is not set.
+  [**RuntimeError**](https://docs.python.org/3/builtins/exceptions.html#RuntimeError) – If data is not set.
 
 <a id="morpha.structures.base.DataStructure.get_coord"></a>
 
@@ -163,13 +163,13 @@ Get the core data.
 Get a coordinate by name.
 
 * **Parameters:**
-  **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Coordinate attribute name.
+  **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Coordinate attribute name.
 * **Returns:**
   The coordinate component.
 * **Return type:**
   [Coordinate](coordinates.md#morpha.coordinates.base.Coordinate)
 * **Raises:**
-  [**AttributeError**](https://docs.python.org/3/library/exceptions.html#AttributeError) – If coordinate is not active.
+  [**AttributeError**](https://docs.python.org/3/builtins/exceptions.html#AttributeError) – If coordinate is not active.
 
 <a id="morpha.structures.base.DataStructure.get_coords_from_dim"></a>
 
@@ -178,11 +178,11 @@ Get a coordinate by name.
 Get all coordinates associated with a dimension.
 
 * **Parameters:**
-  **dim** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Dimension name.
+  **dim** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Dimension name.
 * **Returns:**
   Coordinates whose dims include *dim*.
 * **Return type:**
-  Mapping[[str](https://docs.python.org/3/library/stdtypes.html#str), [Coordinate](coordinates.md#morpha.coordinates.base.Coordinate)]
+  Mapping[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Coordinate](coordinates.md#morpha.coordinates.base.Coordinate)]
 
 <a id="morpha.structures.base.DataStructure.iter_coords"></a>
 
@@ -193,18 +193,18 @@ Iterate over active coordinates.
 * **Yields:**
   *Tuple[str, Coordinate]* – Name and coordinate instance.
 * **Return type:**
-  [*Generator*](https://docs.python.org/3/library/typing.html#typing.Generator)[[*Tuple*](https://docs.python.org/3/library/typing.html#typing.Tuple)[[str](https://docs.python.org/3/library/stdtypes.html#str), [Coordinate](coordinates.md#morpha.coordinates.base.Coordinate)], None, None]
+  [*Generator*](https://docs.python.org/3/library/typing.html#typing.Generator)[[*Tuple*](https://docs.python.org/3/library/typing.html#typing.Tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Coordinate](coordinates.md#morpha.coordinates.base.Coordinate)[Any]], None, None]
 
 <a id="morpha.structures.base.DataStructure.shape"></a>
 
-#### *property* shape *: [Tuple](https://docs.python.org/3/library/typing.html#typing.Tuple)[[int](https://docs.python.org/3/library/functions.html#int), ...]*
+#### *property* shape *: [Tuple](https://docs.python.org/3/library/typing.html#typing.Tuple)[[int](https://docs.python.org/3/builtins/functions.html#int), ...]*
 
 Return the shape of the core data.
 
 * **Returns:**
   Shape tuple.
 * **Return type:**
-  Tuple[[int](https://docs.python.org/3/library/functions.html#int), …]
+  Tuple[[int](https://docs.python.org/3/builtins/functions.html#int), …]
 
 <a id="morpha.structures.base.DataStructure.get_dim"></a>
 
@@ -213,11 +213,11 @@ Return the shape of the core data.
 Get dimension name by axis index.
 
 * **Parameters:**
-  **axis** ([*int*](https://docs.python.org/3/library/functions.html#int)) – Axis index.
+  **axis** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – Axis index.
 * **Returns:**
   Dimension name.
 * **Return type:**
-  [str](https://docs.python.org/3/library/stdtypes.html#str)
+  [str](https://docs.python.org/3/builtins/stdtypes.html#str)
 
 <a id="morpha.structures.base.DataStructure.get_axis"></a>
 
@@ -226,11 +226,11 @@ Get dimension name by axis index.
 Get axis index by dimension name.
 
 * **Parameters:**
-  **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Dimension name.
+  **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Dimension name.
 * **Returns:**
   Axis index.
 * **Return type:**
-  [int](https://docs.python.org/3/library/functions.html#int)
+  [int](https://docs.python.org/3/builtins/functions.html#int)
 
 <a id="morpha.structures.base.DataStructure.get_size"></a>
 
@@ -239,35 +239,35 @@ Get axis index by dimension name.
 Get size along a dimension.
 
 * **Parameters:**
-  **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Dimension name.
+  **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Dimension name.
 * **Returns:**
   Size along that dimension.
 * **Return type:**
-  [int](https://docs.python.org/3/library/functions.html#int)
+  [int](https://docs.python.org/3/builtins/functions.html#int)
 * **Raises:**
-  [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – If the dimension is not active or not found.
+  [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – If the dimension is not active or not found.
 
 <a id="morpha.structures.base.DataStructure.identifiers"></a>
 
-#### *property* identifiers *: [Set](https://docs.python.org/3/library/typing.html#typing.Set)[[str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### *property* identifiers *: [Set](https://docs.python.org/3/library/typing.html#typing.Set)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 Return names of identifier attributes.
 
 * **Returns:**
   Identifier attribute names from IDENTIFIERS.
 * **Return type:**
-  Set[[str](https://docs.python.org/3/library/stdtypes.html#str)]
+  Set[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 <a id="morpha.structures.base.DataStructure.ndim"></a>
 
-#### *property* ndim *: [int](https://docs.python.org/3/library/functions.html#int)*
+#### *property* ndim *: [int](https://docs.python.org/3/builtins/functions.html#int)*
 
 Return the number of dimensions of the core data.
 
 * **Returns:**
   Dimensionality.
 * **Return type:**
-  [int](https://docs.python.org/3/library/functions.html#int)
+  [int](https://docs.python.org/3/builtins/functions.html#int)
 
 <a id="morpha.structures.base.DataStructure.dtype"></a>
 
@@ -282,14 +282,14 @@ Return the data type of the core data.
 
 <a id="morpha.structures.base.DataStructure.size"></a>
 
-#### *property* size *: [int](https://docs.python.org/3/library/functions.html#int)*
+#### *property* size *: [int](https://docs.python.org/3/builtins/functions.html#int)*
 
 Return the total number of elements in the core data.
 
 * **Returns:**
   Total element count.
 * **Return type:**
-  [int](https://docs.python.org/3/library/functions.html#int)
+  [int](https://docs.python.org/3/builtins/functions.html#int)
 
 <a id="morpha.structures.base.DataStructure.set_data"></a>
 
@@ -300,8 +300,8 @@ Set the core data after validation.
 * **Parameters:**
   **data** ([*AnyCoreData*](#morpha.structures.base.AnyCoreData)) – Core data component.
 * **Raises:**
-  * [**TypeError**](https://docs.python.org/3/library/exceptions.html#TypeError) – If data type doesn’t match COMPONENTS_SPEC.
-  * [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – If dimensions don’t match DIMENSIONS_SPEC or shape is inconsistent.
+  * [**TypeError**](https://docs.python.org/3/builtins/exceptions.html#TypeError) – If data type doesn’t match COMPONENTS_SPEC.
+  * [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – If dimensions don’t match DIMENSIONS_SPEC or shape is inconsistent.
 * **Return type:**
   None
 
@@ -312,12 +312,12 @@ Set the core data after validation.
 Set a coordinate after validation.
 
 * **Parameters:**
-  * **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Attribute name for the coordinate.
+  * **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Attribute name for the coordinate.
   * **coord** ([*Coordinate*](coordinates.md#morpha.coordinates.base.Coordinate)) – Coordinate component.
 * **Raises:**
-  * [**AttributeError**](https://docs.python.org/3/library/exceptions.html#AttributeError) – If name is not in COMPONENTS_SPEC.
-  * [**TypeError**](https://docs.python.org/3/library/exceptions.html#TypeError) – If coord type doesn’t match expected type.
-  * [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – If dimensions or shape are inconsistent.
+  * [**AttributeError**](https://docs.python.org/3/builtins/exceptions.html#AttributeError) – If name is not in COMPONENTS_SPEC.
+  * [**TypeError**](https://docs.python.org/3/builtins/exceptions.html#TypeError) – If coord type doesn’t match expected type.
+  * [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – If dimensions or shape are inconsistent.
 * **Return type:**
   None
 
@@ -328,7 +328,7 @@ Set a coordinate after validation.
 Register an active coordinate.
 
 * **Parameters:**
-  **name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Coordinate attribute name.
+  **name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Coordinate attribute name.
 * **Return type:**
   None
 
@@ -354,7 +354,7 @@ Ensures sizes match along common dimensions.
 * **Parameters:**
   **component** ([*DataComponent*](components.md#morpha.components.base.DataComponent)) – New component to validate.
 * **Raises:**
-  [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – If sizes don’t match along common dimensions.
+  [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – If sizes don’t match along common dimensions.
 * **Return type:**
   None
 
@@ -382,7 +382,7 @@ Select data along coordinates.
 * **Return type:**
   Self
 * **Raises:**
-  [**NotImplementedError**](https://docs.python.org/3/library/exceptions.html#NotImplementedError) – Always raised; selection is not yet available.
+  [**NotImplementedError**](https://docs.python.org/3/builtins/exceptions.html#NotImplementedError) – Always raised; selection is not yet available.
 
 <a id="module-morpha.structures.containers"></a>
 
@@ -430,7 +430,7 @@ alias of TypeVar(‘R’)
 
 Type variable for Container subclasses.
 
-alias of TypeVar(‘C’, bound=[`Container`](#morpha.structures.containers.Container))
+alias of TypeVar(‘C’, bound=`Container[Any, Any]`)
 
 <a id="morpha.structures.containers.Container"></a>
 
@@ -553,7 +553,7 @@ Get a subset by keys.
 Filter by key predicate.
 
 * **Parameters:**
-  **predicate** (*Callable* *[* *[*[*K*](#morpha.structures.containers.K) *]* *,* [*bool*](https://docs.python.org/3/library/functions.html#bool) *]*) – Function returning True for keys to keep.
+  **predicate** (*Callable* *[* *[*[*K*](#morpha.structures.containers.K) *]* *,* [*bool*](https://docs.python.org/3/builtins/functions.html#bool) *]*) – Function returning True for keys to keep.
 * **Returns:**
   Filtered container.
 * **Return type:**
@@ -566,7 +566,7 @@ Filter by key predicate.
 Filter by value predicate.
 
 * **Parameters:**
-  **predicate** (*Callable* *[* *[*[*V*](#morpha.structures.containers.V) *]* *,* [*bool*](https://docs.python.org/3/library/functions.html#bool) *]*) – Function returning True for values to keep.
+  **predicate** (*Callable* *[* *[*[*V*](#morpha.structures.containers.V) *]* *,* [*bool*](https://docs.python.org/3/builtins/functions.html#bool) *]*) – Function returning True for values to keep.
 * **Returns:**
   Filtered container.
 * **Return type:**
@@ -611,4 +611,4 @@ Determine types from dictionary contents.
 * **Return type:**
   Tuple[Type[[Q](#morpha.structures.containers.Q)], Type[[R](#morpha.structures.containers.R)]]
 * **Raises:**
-  [**TypeError**](https://docs.python.org/3/library/exceptions.html#TypeError) – If data is empty.
+  [**TypeError**](https://docs.python.org/3/builtins/exceptions.html#TypeError) – If data is empty.
