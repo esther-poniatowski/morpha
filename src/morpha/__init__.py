@@ -33,18 +33,6 @@ except PackageNotFoundError:
     __version__ = "0.0.0+unknown"
 
 
-def info() -> str:
-    """
-    Return a summary string with package name, version, and platform.
-
-    Returns
-    -------
-    str
-        Formatted info string.
-    """
-    return f"{__package__} {__version__} | Platform: {platform.system()} Python {platform.python_version()}"
-
-
 # Core components
 from morpha.components.base import DataComponent
 from morpha.components.dimensions import Dimensions, DimensionsSpec
@@ -84,6 +72,8 @@ from morpha.io.loaders import (
     LoaderHDF5,
 )
 
+# The package republishes the names that the subpackages `components` and `io` list as public.
+# pylint: disable=duplicate-code
 __all__ = [
     # Components
     "DataComponent",
@@ -118,3 +108,19 @@ __all__ = [
     "LoaderYAML",
     "LoaderHDF5",
 ]
+# pylint: enable=duplicate-code
+
+
+def info() -> str:
+    """
+    Return a summary string with package name, version, and platform.
+
+    Returns
+    -------
+    str
+        Formatted info string.
+    """
+    return (
+        f"{__package__} {__version__} | Platform: {platform.system()} "
+        f"Python {platform.python_version()}"
+    )

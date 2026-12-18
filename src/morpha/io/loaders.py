@@ -1,14 +1,16 @@
 """Loader implementations for various file formats."""
 
 from abc import abstractmethod
+import json
+import logging
 from pathlib import Path
-from typing import Any, Union, Dict
 import pickle
+from typing import Any, Union, Dict
 
 import numpy as np
+import yaml
 
-from morpha.io.base import IOHandler
-import logging
+from morpha.io.base import IOHandler, _import_h5py
 
 logger = logging.getLogger(__name__)
 
@@ -73,7 +75,7 @@ class Loader(IOHandler):
         """
         try:
             data = self._load()
-        except Exception as exc:
+        except Exception:
             logger.exception(
                 "Loader failed",
                 extra={"loader": self.__class__.__name__, "path": str(self.path)},
@@ -84,7 +86,6 @@ class Loader(IOHandler):
     @abstractmethod
     def _load(self) -> Any:
         """Implement format-specific loading logic."""
-        ...
 
 
 class LoaderPKL(Loader):
@@ -115,7 +116,8 @@ class LoaderNPY(Loader):
     EXT = frozenset({".npy"})
 
     def _load(self) -> np.ndarray:
-        return np.load(self.path)
+        array: np.ndarray = np.load(self.path)
+        return array
 
 
 class LoaderNPZ(Loader):
@@ -148,7 +150,6 @@ class LoaderJSON(Loader):
     EXT = frozenset({".json"})
 
     def _load(self) -> Any:
-        import json
 
         with self.path.open("r", encoding="utf-8") as file:
             return json.load(file)
@@ -166,7 +167,6 @@ class LoaderYAML(Loader):
     EXT = frozenset({".yaml", ".yml"})
 
     def _load(self) -> Any:
-        import yaml
 
         with self.path.open("r", encoding="utf-8") as file:
             return yaml.safe_load(file)
@@ -180,14 +180,11 @@ class LoaderHDF5(Loader):
     EXT = frozenset({".hdf5", ".h5"})
 
     def _load(self) -> Any:
-        try:
-            import h5py
-        except ImportError as exc:
-            raise RuntimeError("h5py is required for HDF5 support") from exc
+        h5py = _import_h5py()
         with h5py.File(self.path, "r") as file:
             data: Dict[str, np.ndarray] = {}
 
-            def _visit(name, obj):
+            def _visit(name: str, obj: object) -> None:
                 if isinstance(obj, h5py.Dataset):
                     data[name] = obj[()]
 

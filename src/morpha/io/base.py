@@ -2,7 +2,32 @@
 
 from abc import ABC
 from pathlib import Path
+from types import ModuleType
 from typing import Union, Self
+
+
+def _import_h5py() -> ModuleType:
+    """
+    Import h5py, which the extra `hdf5` installs.
+
+    Returns
+    -------
+    ModuleType
+        The module `h5py`.
+
+    Raises
+    ------
+    RuntimeError
+        If h5py is not installed.
+    """
+    try:
+        # The dependency is optional, and it publishes no types.
+        # pylint: disable-next=import-outside-toplevel
+        import h5py  # type: ignore[import-not-found, import-untyped, unused-ignore]
+    except ImportError as exc:
+        raise RuntimeError("h5py is required for HDF5 support") from exc
+    module: ModuleType = h5py
+    return module
 
 
 class FileExt(str):

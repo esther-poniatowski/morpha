@@ -316,7 +316,7 @@ class DimensionsSpec:
         self._spec: OrderedDict[str, bool] = OrderedDict(kwargs)
 
     @property
-    def spec(self):
+    def spec(self) -> MappingProxyType[str, bool]:
         """
         Return read-only ordered mapping of dimension names to required status.
 

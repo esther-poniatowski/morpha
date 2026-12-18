@@ -106,7 +106,7 @@ class DataStructure(ABC, Generic[AnyCoreData]):
             if class_attr not in cls.__dict__:
                 raise TypeError(f"<{cls.__name__}> Missing class-level attribute: '{class_attr}'.")
 
-    def __init__(self, data: AnyCoreData | None = None, **coords: "Coordinate | None") -> None:
+    def __init__(self, data: AnyCoreData | None = None, **coords: "Coordinate[Any] | None") -> None:
         """
         Initialize data structure with optional data and coordinates.
 
@@ -182,7 +182,7 @@ class DataStructure(ABC, Generic[AnyCoreData]):
         """
         return self.data
 
-    def get_coord(self, name: str) -> "Coordinate":
+    def get_coord(self, name: str) -> "Coordinate[Any]":
         """
         Get a coordinate by name.
 
@@ -203,9 +203,10 @@ class DataStructure(ABC, Generic[AnyCoreData]):
         """
         if name not in self.coords:
             raise AttributeError(f"Coordinate '{name}' not active in {self.coords}.")
-        return getattr(self, name)
+        coord: Coordinate[Any] = getattr(self, name)
+        return coord
 
-    def get_coords_from_dim(self, dim: str) -> Mapping[str, "Coordinate"]:
+    def get_coords_from_dim(self, dim: str) -> Mapping[str, "Coordinate[Any]"]:
         """
         Get all coordinates associated with a dimension.
 
@@ -221,7 +222,7 @@ class DataStructure(ABC, Generic[AnyCoreData]):
         """
         return {name: coord for name, coord in self.iter_coords() if dim in coord.dims}
 
-    def iter_coords(self) -> Generator[Tuple[str, "Coordinate"], None, None]:
+    def iter_coords(self) -> Generator[Tuple[str, "Coordinate[Any]"], None, None]:
         """
         Iterate over active coordinates.
 
@@ -377,7 +378,7 @@ class DataStructure(ABC, Generic[AnyCoreData]):
         self._data = data
         self.register_dimensions(data.dims)
 
-    def set_coord(self, name: str, coord: "Coordinate") -> None:
+    def set_coord(self, name: str, coord: "Coordinate[Any]") -> None:
         """
         Set a coordinate after validation.
 

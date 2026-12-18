@@ -130,4 +130,3 @@ class Builder(Generic[Product], ABC):
         2. Call helper methods to build components
         3. Return via `self.get_product()`
         """
-        ...

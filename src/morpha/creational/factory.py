@@ -68,4 +68,3 @@ class Factory(Generic[Products], ABC):
         Subclasses must implement this method with appropriate
         parameters for their specific product types.
         """
-        ...

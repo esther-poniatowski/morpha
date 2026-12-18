@@ -26,7 +26,7 @@ Q = TypeVar("Q")
 R = TypeVar("R")
 """Type variable for function return types."""
 
-C = TypeVar("C", bound="Container")
+C = TypeVar("C", bound="Container[Any, Any]")
 """Type variable for Container subclasses."""
 
 
@@ -240,7 +240,10 @@ class Container(UserDict[K, V], Generic[K, V]):
         for key in self.data.keys():
             self[key] = func(key, **kwargs)
 
-    def apply(self, func: Callable[[V], R], **kwargs: Any) -> "Container[K, R]":
+    # `apply` is a public name of the container.
+    def apply(  # pylint: disable=disallowed-name
+        self, func: Callable[[V], R], **kwargs: Any
+    ) -> "Container[K, R]":
         """
         Apply function to all values.
 
@@ -258,7 +261,10 @@ class Container(UserDict[K, V], Generic[K, V]):
         """
         result_data = {k: func(v, **kwargs) for k, v in self.data.items()}
         _, result_type = self.find_types(result_data)
-        return self.__class__(result_data, key_type=self.key_type, value_type=result_type)
+        # The class of the instance accepts any type of values, but mypy holds it at the type `V`.
+        return self.__class__(  # type: ignore[return-value]
+            result_data, key_type=self.key_type, value_type=result_type  # type: ignore[arg-type]
+        )
 
     @staticmethod
     def find_types(data: Dict[Q, R]) -> Tuple[Type[Q], Type[R]]:

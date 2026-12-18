@@ -1,14 +1,16 @@
 """Saver implementations for various file formats."""
 
 from abc import abstractmethod
+import json
+import logging
 from pathlib import Path
-from typing import Any, Union, Dict
 import pickle
+from typing import Any, Union, Dict
 
 import numpy as np
+import yaml
 
-from morpha.io.base import IOHandler
-import logging
+from morpha.io.base import IOHandler, _import_h5py
 
 logger = logging.getLogger(__name__)
 
@@ -76,7 +78,7 @@ class Saver(IOHandler):
         """
         try:
             self._save(data)
-        except Exception as exc:
+        except Exception:
             logger.exception(
                 "Saver failed",
                 extra={"saver": self.__class__.__name__, "path": str(self.path)},
@@ -93,7 +95,6 @@ class Saver(IOHandler):
         data : Any
             Data to serialize.
         """
-        ...
 
 
 class SaverPKL(Saver):
@@ -165,7 +166,6 @@ class SaverJSON(Saver):
     EXT = frozenset({".json"})
 
     def _save(self, data: Any) -> None:
-        import json
 
         with self.path.open("w", encoding="utf-8") as file:
             json.dump(data, file, indent=2)
@@ -185,7 +185,6 @@ class SaverYAML(Saver):
     EXT = frozenset({".yaml", ".yml"})
 
     def _save(self, data: Any) -> None:
-        import yaml
 
         with self.path.open("w", encoding="utf-8") as file:
             yaml.safe_dump(data, file, default_flow_style=False)
@@ -199,10 +198,7 @@ class SaverHDF5(Saver):
     EXT = frozenset({".hdf5", ".h5"})
 
     def _save(self, data: Any) -> None:
-        try:
-            import h5py
-        except ImportError as exc:
-            raise RuntimeError("h5py is required for HDF5 support") from exc
+        h5py = _import_h5py()
         with h5py.File(self.path, "w") as file:
             if isinstance(data, dict):
                 for key, value in data.items():

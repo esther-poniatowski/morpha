@@ -307,7 +307,8 @@ class DataComponent(np.ndarray):
         int
             Size along that dimension.
         """
-        return self.shape[self.get_axis(dim)]
+        size: int = self.shape[self.get_axis(dim)]
+        return size
 
     def get_missing(self) -> np.ndarray:
         """
@@ -320,8 +321,10 @@ class DataComponent(np.ndarray):
         """
         # Handle NaN sentinel specially since NaN != NaN
         if isinstance(self.SENTINEL, float) and np.isnan(self.SENTINEL):
-            return np.isnan(self)
-        return self == self.SENTINEL
+            missing: np.ndarray = np.isnan(self)
+        else:
+            missing = self == self.SENTINEL
+        return missing
 
     # --- Overridden NumPy Methods -----------------------------------------------------------------
 
@@ -344,7 +347,8 @@ class DataComponent(np.ndarray):
             result = self.wrap(result)
             self.propagate_dimensions(self, result)
             self.propagate_metadata(self, result)
-        return result
+        subset: Self = result
+        return subset
 
     def __array_ufunc__(
         self,
@@ -414,11 +418,12 @@ class DataComponent(np.ndarray):
         Self
             Transposed array with updated dims.
         """
-        result = super().transpose(*axes)  # type: ignore[arg-type]
+        result = super().transpose(*axes)
         # Handle the case when numpy passes a single list as axes
         if axes and len(axes) == 1 and isinstance(axes[0], (list, tuple)):
-            dim_axes: tuple[int, ...] | None = tuple(int(a) for a in axes[0])  # type: ignore[union-attr]
+            dim_axes: tuple[int, ...] | None = tuple(int(a) for a in axes[0])
         elif axes:
+            # Without a list, each axis is an integer, as the overloads of the method state.
             dim_axes = tuple(int(a) for a in axes if a is not None)  # type: ignore[arg-type]
         else:
             dim_axes = None

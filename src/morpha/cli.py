@@ -13,6 +13,8 @@ import typer
 from rich.console import Console
 from rich.table import Table
 
+from morpha import __version__
+
 app = typer.Typer(
     name="morpha",
     help="Domain-agnostic data representation patterns for scientific computing.",
@@ -24,8 +26,6 @@ console = Console()
 @app.command()
 def info() -> None:
     """Display package information."""
-    from morpha import __version__
-
     table = Table(title="Morpha Package Info")
     table.add_column("Property", style="cyan")
     table.add_column("Value", style="green")
@@ -50,8 +50,6 @@ def info() -> None:
 @app.command()
 def version() -> None:
     """Display version number."""
-    from morpha import __version__
-
     console.print(f"morpha [green]{__version__}[/green]")
 
 

@@ -1,5 +1,6 @@
 """Component specification for data structures."""
 
+from collections.abc import ItemsView, Iterator, KeysView, ValuesView
 from types import MappingProxyType
 from typing import Dict, Type, TYPE_CHECKING
 
@@ -39,7 +40,7 @@ class ComponentSpec:
         self._spec: Dict[str, Type["DataComponent"]] = dict(kwargs)
 
     @property
-    def spec(self):
+    def spec(self) -> MappingProxyType[str, Type["DataComponent"]]:
         """
         Return read-only mapping of attribute names to expected component types.
 
@@ -91,7 +92,7 @@ class ComponentSpec:
         """
         return name in self._spec
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[str]:
         """
         Return an iterator over registered component names.
 
@@ -102,7 +103,7 @@ class ComponentSpec:
         """
         return iter(self._spec)
 
-    def keys(self):
+    def keys(self) -> KeysView[str]:
         """
         Return component names.
 
@@ -113,7 +114,7 @@ class ComponentSpec:
         """
         return self._spec.keys()
 
-    def values(self):
+    def values(self) -> ValuesView[Type["DataComponent"]]:
         """
         Return expected component types.
 
@@ -124,7 +125,7 @@ class ComponentSpec:
         """
         return self._spec.values()
 
-    def items(self):
+    def items(self) -> ItemsView[str, Type["DataComponent"]]:
         """
         Return (name, type) pairs.
 

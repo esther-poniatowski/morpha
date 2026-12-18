@@ -12,7 +12,8 @@ AnyAttribute = TypeVar("AnyAttribute", bound=Attribute[Any])
 """Type variable for the attribute type associated with coordinate labels."""
 
 
-class Coordinate(DataComponent, Generic[AnyAttribute]):
+# `DataComponent` refuses `flip` and `rollaxis` for each of its subclasses: both are complete.
+class Coordinate(DataComponent, Generic[AnyAttribute]):  # pylint: disable=abstract-method
     """
     Base class for coordinates representing labeled axes.
 
@@ -48,8 +49,9 @@ class Coordinate(DataComponent, Generic[AnyAttribute]):
     """Attribute type for valid coordinate values. Set on subclasses;
     determines the data type and valid values for the array."""
 
+    # The overriding methods of the subclasses read the additional arguments.
     @classmethod
-    def validate(cls, values: ArrayLike, **kwargs: Any) -> None:
+    def validate(cls, values: ArrayLike, **kwargs: Any) -> None:  # pylint: disable=unused-argument
         """
         Validate coordinate values against the attribute type.
 
@@ -120,4 +122,5 @@ class Coordinate(DataComponent, Generic[AnyAttribute]):
             Boolean array with True for valid values.
         """
         values = np.asarray(values)
-        return np.vectorize(cls.ATTRIBUTE.is_valid)(values)
+        mask: np.ndarray = np.vectorize(cls.ATTRIBUTE.is_valid)(values)
+        return mask

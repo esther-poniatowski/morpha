@@ -157,5 +157,6 @@ class Attribute(Generic[BaseT]):
         for value in values:
             if not cls.is_valid(value):
                 raise ValueError(f"Invalid value for {cls.__name__}: {value}")
-            instances.append(cast(Attribute[BaseT], cls(value)))
+            # A subclass combines the mixin with a built-in type, whose constructor takes the value.
+            instances.append(cls(value))  # type: ignore[call-arg]
         return container(instances)
