@@ -226,6 +226,7 @@ class TestSaverLoader:
 
     def test_saver_logs_on_failure(self, caplog):
         """Test saver logs errors when save fails."""
+
         class Unpickleable:
             def __getstate__(self):
                 raise ValueError("Cannot pickle")

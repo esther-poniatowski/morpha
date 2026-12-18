@@ -14,7 +14,6 @@ from typing import (
     Type,
 )
 
-
 K = TypeVar("K")
 """Type variable for container keys."""
 

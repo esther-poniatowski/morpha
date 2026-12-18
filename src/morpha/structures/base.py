@@ -2,7 +2,18 @@
 
 from abc import ABC
 import copy
-from typing import Optional, Tuple, Mapping, Self, Set, TypeVar, Generic, Generator, Any, TYPE_CHECKING
+from typing import (
+    Optional,
+    Tuple,
+    Mapping,
+    Self,
+    Set,
+    TypeVar,
+    Generic,
+    Generator,
+    Any,
+    TYPE_CHECKING,
+)
 
 from morpha.components.dimensions import Dimensions, DimensionsSpec
 from morpha.components.base import DataComponent
@@ -95,9 +106,7 @@ class DataStructure(ABC, Generic[AnyCoreData]):
             if class_attr not in cls.__dict__:
                 raise TypeError(f"<{cls.__name__}> Missing class-level attribute: '{class_attr}'.")
 
-    def __init__(
-        self, data: AnyCoreData | None = None, **coords: "Coordinate | None"
-    ) -> None:
+    def __init__(self, data: AnyCoreData | None = None, **coords: "Coordinate | None") -> None:
         """
         Initialize data structure with optional data and coordinates.
 

@@ -8,7 +8,6 @@ from numpy.typing import ArrayLike
 from morpha.components.base import DataComponent
 from morpha.coordinates.attributes import Attribute
 
-
 AnyAttribute = TypeVar("AnyAttribute", bound=Attribute[Any])
 """Type variable for the attribute type associated with coordinate labels."""
 

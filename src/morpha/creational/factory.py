@@ -5,7 +5,6 @@ from typing import TypeVar, Generic, Type, Tuple, Any
 
 from morpha.components.base import DataComponent
 
-
 Products = TypeVar("Products", bound="DataComponent | Tuple[DataComponent, ...]")
 """Type variable for products created by a factory."""
 

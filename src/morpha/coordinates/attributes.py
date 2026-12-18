@@ -15,7 +15,6 @@ from typing import (
     Set,
 )
 
-
 BaseT = TypeVar("BaseT", int, str, float, bool)
 """Type variable for the basic type from which the attribute inherits."""
 

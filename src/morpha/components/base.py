@@ -400,9 +400,7 @@ class DataComponent(np.ndarray):
     @overload
     def transpose(self, *axes: SupportsIndex) -> Self: ...
 
-    def transpose(
-        self, *axes: SupportsIndex | Sequence[SupportsIndex] | None
-    ) -> Self:
+    def transpose(self, *axes: SupportsIndex | Sequence[SupportsIndex] | None) -> Self:
         """
         Transpose array and update dimension names.
 

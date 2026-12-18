@@ -142,9 +142,7 @@ class TestContainer:
             def double(self):
                 return self.x * 2
 
-        container = Container(
-            {1: MyValue(10), 2: MyValue(20)}, key_type=int, value_type=MyValue
-        )
+        container = Container({1: MyValue(10), 2: MyValue(20)}, key_type=int, value_type=MyValue)
         result = container.apply(lambda v: v.double())
         assert result[1] == 20
         assert result[2] == 40

@@ -15,7 +15,6 @@ from morpha.structures.base import DataStructure
 from morpha.coordinates.base import Coordinate
 from morpha.coordinates.attributes import Attribute
 
-
 # --- Test Fixtures: Define concrete types for testing -----------------------------------------
 
 
@@ -157,6 +156,7 @@ class TestDataStructureSubclassing:
 
     def test_subclass_must_own_its_schema(self):
         """Test inherited schema objects do not satisfy subclass requirements."""
+
         class ParentStructure(DataStructure[CoreData]):
             DIMENSIONS_SPEC = DimensionsSpec(units=True, time=True)
             COMPONENTS_SPEC = ComponentSpec(data=CoreData, time=CoordTime)

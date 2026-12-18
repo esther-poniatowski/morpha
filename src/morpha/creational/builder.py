@@ -5,7 +5,6 @@ from typing import TypeVar, Generic, Type, Tuple, Any, Optional
 
 from morpha.structures.base import DataStructure
 
-
 Product = TypeVar("Product", bound=DataStructure[Any])
 """Type variable for the data structure produced by a builder."""
 

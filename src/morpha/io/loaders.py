@@ -186,8 +186,10 @@ class LoaderHDF5(Loader):
             raise RuntimeError("h5py is required for HDF5 support") from exc
         with h5py.File(self.path, "r") as file:
             data: Dict[str, np.ndarray] = {}
+
             def _visit(name, obj):
                 if isinstance(obj, h5py.Dataset):
                     data[name] = obj[()]
+
             file.visititems(_visit)
             return data
