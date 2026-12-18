@@ -10,7 +10,7 @@ reference. The two are kept structurally separate:
 | Subtree | Authorship | Build participation |
 | --- | --- | --- |
 | `docs/index.md`, `docs/guide/`, `docs/internals/`, `docs/adr/` | Hand-written Markdown | Not part of the Sphinx build |
-| `docs/src/` | Hand-written Sphinx input (`automodule` stubs + toctree) | Sphinx source root |
+| `docs/_src/` | Hand-written Sphinx input (`automodule` stubs + toctree) | Sphinx source root |
 | `docs/api/` | Generated Markdown | Sphinx output (committed for GitHub browsing) |
 | `docs/_build/` | Sphinx doctree cache | Gitignored |
 
@@ -18,7 +18,7 @@ reference. The two are kept structurally separate:
 
 Sphinx requires every file it processes to be reachable via a `{toctree}`
 directive. Those directives do not render on GitHub — they appear as literal
-fenced code blocks. Restricting Sphinx to `docs/src/` (which Sphinx never
+fenced code blocks. Restricting Sphinx to `docs/_src/` (which Sphinx never
 publishes on GitHub) keeps `{toctree}` out of every user-facing file.
 
 The prose tree is plain Markdown that GitHub renders natively. Cross-links
@@ -26,7 +26,7 @@ between prose and API are plain Markdown links (`[name](api/components.md)`).
 
 ### Trade-offs
 
-- **Gained**: every file under `docs/` (except `docs/src/`) is readable directly
+- **Gained**: every file under `docs/` (except `docs/_src/`) is readable directly
   on GitHub. No `{toctree}` source code in user-facing files.
 - **Given up**: Sphinx's `:ref:` / `:doc:` cross-reference validation no longer
   applies to the prose. Broken Markdown links in prose are caught by review,
@@ -48,7 +48,7 @@ alongside any docstring changes that produced them.
 
 ## Configuration
 
-The Sphinx configuration lives at `docs/src/conf.py`. Key choices:
+The Sphinx configuration lives at `docs/_src/conf.py`. Key choices:
 
 - `sphinx_markdown_builder` is the active builder for `docs/api/`.
 - `sphinx.ext.napoleon` translates NumPy-style docstrings into reStructuredText
